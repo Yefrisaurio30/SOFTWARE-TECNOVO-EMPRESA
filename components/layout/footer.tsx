@@ -18,9 +18,9 @@ function TikTokIcon({ size = 20 }: { size?: number }) {
 }
 
 const SOCIALS = [
-  { label: "Facebook", href: "https://www.facebook.com/tecnovo.co", Icon: Facebook },
-  { label: "TikTok", href: "https://www.tiktok.com/@tecnovo.co", Icon: TikTokIcon },
-  { label: "Instagram", href: "https://www.instagram.com/tecnovo.co", Icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/share/1DdCrRv4xA/", Icon: Facebook },
+  { label: "TikTok", href: "https://www.tiktok.com/@tecnovomc?_r=1&_t=ZS-9BqvkxFJplE", Icon: TikTokIcon },
+  { label: "Instagram", href: "https://www.instagram.com/tecnovo.mc?cnvx=dHZ2czQ4cDBnMDU1", Icon: Instagram },
 ];
 
 const UTILITIES = [
