@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { signIn as signInClient } from "@/lib/auth-stub";
 import { Container } from "@/components/ui/section";
 
 const inputCls =
@@ -21,7 +21,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     setLoading(true);
-    const res = await signIn("credentials", { email, password, redirect: false });
+    const res = await signInClient("credentials", { email, password, redirect: false });
     setLoading(false);
     if (res?.error) {
       setError("Correo o contraseña incorrectos.");

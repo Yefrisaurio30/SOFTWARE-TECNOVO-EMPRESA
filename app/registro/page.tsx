@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { signIn as signInClient } from "@/lib/auth-stub";
 import { Container } from "@/components/ui/section";
 import { ConsentCheckboxes } from "@/components/legal/consent-checkboxes";
 

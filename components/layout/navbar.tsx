@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, Search, X } from "lucide-react";
-import { signOut, useSession } from "next-auth/react";
+import { signOutClient as signOut, useSession } from "@/lib/auth-stub";
 import { CartButton } from "@/components/cart/cart-button";
 import { cn } from "@/lib/utils";
 

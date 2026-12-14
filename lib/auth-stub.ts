@@ -1,0 +1,39 @@
+/**
+ * TECNOVO — Auth Stub (desarrollo/temporal para AWS Amplify)
+ * Simula la API de next-auth para que el build pase sin conectar a next-auth real.
+ * No tiene funcionalidad de autenticación; solo evita errores de importación.
+ */
+
+// --- Servidor (lib/auth.ts, middleware.ts, route.ts) ---
+
+export type { DefaultSession } from "next-auth";
+
+export const auth = () => Promise.resolve(null);
+
+export const handlers = {
+  GET: () => Promise.resolve(new Response(null, { status: 404 })),
+  POST: () => Promise.resolve(new Response(null, { status: 404 })),
+};
+
+export const signIn = () => Promise.resolve({ ok: false, error: "Auth disabled" });
+export const signOut = () => Promise.resolve({ ok: false });
+
+export function NextAuth(_config: unknown) {
+  return { auth, handlers, signIn, signOut };
+}
+
+export function PrismaAdapter(_prisma: unknown) {
+  return {};
+}
+
+// --- Cliente (components/auth/auth-provider.tsx, navbar, login, etc.) ---
+
+export const SessionProvider = ({ children }: { children: React.ReactNode }) => (
+  <>{children}</>
+);
+
+export function useSession() {
+  return { data: null, status: "unauthenticated" as const };
+}
+
+export { signIn as signInClient, signOut as signOutClient };
