@@ -4,11 +4,21 @@
  * No tiene funcionalidad de autenticación; solo evita errores de importación.
  */
 
+// --- Tipos ---
+export type Role = "SUPERADMIN" | "MAYORISTA" | "DISTRIBUIDOR" | "CLIENTE";
+
+export type Session = {
+  user: {
+    id: string;
+    name?: string | null;
+    email?: string | null;
+    role?: Role;
+  } | null;
+};
+
 // --- Servidor (lib/auth.ts, middleware.ts, route.ts) ---
 
-export type { DefaultSession } from "next-auth";
-
-export const auth = () => Promise.resolve(null);
+export const auth = async (): Promise<Session> => ({ user: null });
 
 export const handlers = {
   GET: () => Promise.resolve(new Response(null, { status: 404 })),
