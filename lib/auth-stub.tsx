@@ -13,12 +13,12 @@ export type Session = {
     name?: string | null;
     email?: string | null;
     role: string;
-  } | null;
+  };
 };
 
 // --- Servidor (lib/auth.ts, middleware.ts, route.ts) ---
 
-export const auth = async (): Promise<Session> => ({ user: null });
+export const auth = async (): Promise<Session> => ({ user: { id: "", role: "" } });
 
 export const handlers = {
   GET: () => Promise.resolve(new Response(null, { status: 404 })),
@@ -43,7 +43,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
 );
 
 export function useSession() {
-  return { data: null, status: "unauthenticated" as const };
+  return { data: { user: { id: "", role: "" } }, status: "authenticated" as const };
 }
 
 export { signIn as signInClient, signOut as signOutClient };
