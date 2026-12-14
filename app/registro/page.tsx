@@ -50,7 +50,7 @@ export default function RegistroPage() {
         setError(json.error ?? "No se pudo crear la cuenta");
         return;
       }
-      const login = await signIn("credentials", { email, password, redirect: false });
+      const login = await signInClient("credentials", { email, password, redirect: false });
       if (login?.error) {
         router.push("/login");
         return;
