@@ -43,7 +43,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
 );
 
 export function useSession() {
-  return { data: { user: { id: "", role: "" } }, status: "authenticated" as const };
+  return { data: { user: { id: "", role: "" } }, status: "authenticated" };
 }
 
 export { signIn as signInClient, signOut as signOutClient };
