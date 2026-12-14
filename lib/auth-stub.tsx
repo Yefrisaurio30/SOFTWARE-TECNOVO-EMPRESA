@@ -25,8 +25,8 @@ export const handlers = {
   POST: () => Promise.resolve(new Response(null, { status: 404 })),
 };
 
-export const signIn = () => Promise.resolve({ ok: false, error: "Auth disabled" });
-export const signOut = () => Promise.resolve({ ok: false });
+export const signIn = (..._args: unknown[]) => Promise.resolve({ ok: false, error: "Auth disabled" });
+export const signOut = (..._args: unknown[]) => Promise.resolve({ ok: false });
 
 export function NextAuth(_config: unknown) {
   return { auth, handlers, signIn, signOut };
