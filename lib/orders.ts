@@ -9,7 +9,7 @@ export interface PricedItem {
 }
 
 export interface OrderViewer {
-  user: { id: string; role: string };
+  user: { id: string; role: string } | null;
 }
 
 /**
