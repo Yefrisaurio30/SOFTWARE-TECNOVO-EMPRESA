@@ -16,7 +16,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { useSession } from "@/lib/auth-stub";
+import { useSession } from "next-auth/react";
 import { cartSubtotal, useCartStore } from "@/store/cart-store";
 import { CreateOrderInput } from "@/lib/order-validation";
 import { formatCOP } from "@/lib/money";

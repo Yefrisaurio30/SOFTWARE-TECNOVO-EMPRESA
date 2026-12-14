@@ -1,21 +1,11 @@
-import {
-  auth,
-  handlers,
-  signIn,
-  signOut,
-  NextAuth,
-  PrismaAdapter,
-  useSession,
-} from "@/lib/auth-stub";
+import NextAuth from "next-auth";
+import { PrismaAdapter } from "@auth/prisma-adapter";
+import { prisma } from "@/lib/prisma";
+import { authConfig } from "./auth.config";
 
-export type { Role, Session } from "@/lib/auth-stub";
+export type { Role } from "./auth.config";
 
-export const { handlers: routeHandlers, auth: serverAuth } = {
-  handlers,
-  auth,
-};
-
-export { signIn, signOut, NextAuth, PrismaAdapter, useSession, auth };
-
-// Compatibilidad con imports existentes
-export { handlers };
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
+  adapter: PrismaAdapter(prisma),
+});

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn as signInClient } from "@/lib/auth-stub";
+import { signIn } from "next-auth/react";
 import { Container } from "@/components/ui/section";
 import { ConsentCheckboxes } from "@/components/legal/consent-checkboxes";
 
@@ -50,7 +50,7 @@ export default function RegistroPage() {
         setError(json.error ?? "No se pudo crear la cuenta");
         return;
       }
-      const login = await signInClient("credentials", { email, password, redirect: false });
+      const login = await signIn("credentials", { email, password, redirect: false });
       if (login?.error) {
         router.push("/login");
         return;
