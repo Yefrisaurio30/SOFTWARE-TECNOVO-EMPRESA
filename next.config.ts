@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // sharp se usa en las rutas de subida para comprimir fotos; mejor dejarlo
   // fuera del bundle para que use los binarios nativos precompilados.
-  serverExternalPackages: ["sharp"],
+  serverExternalPackages: ["sharp", "next-auth", "@auth/prisma-adapter"],
   images: {
     // Formatos modernos: AVIF primero, WebP como respaldo.
     formats: ["image/avif", "image/webp"],
